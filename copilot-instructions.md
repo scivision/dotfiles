@@ -10,3 +10,51 @@ On macOS, we typically have created these compiler environment setup scripts in 
 
 * we normally use the Ninja generator with CMake by environment variable `CMAKE_GENERATOR=Ninja`
 * we run CTest in parallel with the `--parallel` option
+
+CMake and CTest executables are typically located in the following directories based on the operating system and installation method:
+
+* macOS with Homebrew: /opt/homebrew/bin/
+* Linux with apt: /usr/bin/
+* Linux with snap: /snap/bin/
+* Windows with CMake installer: $env:ProgramFiles/CMake/bin/
+
+## Fortran compilers
+
+While Fortran by design is platform independent, certain compilers are available only on certain OS.
+
+### macOS Fortran compilers
+
+On macOS, GNU gfortran `brew install gcc` and LLVM Flang `brew install flang` are the usual compilers.
+Resolve them with `command -v gfortran` and `command -v flang`.
+With Homebrew, they're under "/opt/homebrew/bin/" by default.
+
+### Linux Fortran compilers
+
+On Linux, in addition to `gfortran` and `flang`, the Intel oneAPI Fortran compiler `ifx` may be available.
+If oneAPI is not already enabled (indicated by environment variable FC=ifx or environment variable CMPLR_ROOT set to the oneapi compiler root dirctory) then the oneapi-vars.sh must be sourced. 
+The default location is `/opt/intel/oneapi/<oneapi_version>/oneapi-vars.sh`.
+
+NVIDIA HPC SDK with Fortran compiler `nvfortran` may be available.
+The default location is under `/opt/nvidia/hpc_sdk`. 
+A source script to enable nvfortran is like:
+
+```sh
+NVCOMPILERS=/opt/nvidia/hpc_sdk
+
+export MODULEPATH=$NVCOMPILERS/modulefiles:$MODULEPATH
+
+# Debian-like distros e.g. Ubuntu may need "apt install environment-modules" and then reboot
+module load nvhpc
+```
+
+### Windows Fortran compilers
+
+GCC and Flang are available via MSYS2.
+Intel oneAPI may be available under ${Env:ProgramFiles(x86)}/Intel/oneAPI.
+As on Linux, the oneAPI environment is [set](https://gist.github.com/scivision/196cfa0df761ad4fcace8ff269128f7b) by running `${Env:ProgramFiles(x86)}/Intel/oneAPI/<oneapi_version>/oneapi-vars.bat`
+
+## MATLAB program location
+
+* macOS: $HOME/Applications/MATLAB_R20*.app/ or /Applications/MATLAB_R20*.app/
+* Linux: $HOME/MATLAB/R20*/bin or /opt/MATLAB/R20*/bin or $HOME/.local/bin/ are among places to look for `matlab` executable
+* Windows: $Env:ProgramFiles/MATLAB/R20*/bin/

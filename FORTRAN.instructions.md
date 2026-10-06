@@ -6,12 +6,6 @@ applyTo: '**/*.f,**/*.for,**/*.F,**/*.FOR,**/*.f90,**/*.F90'
 
 These rules apply only to all Fortran source files (fixed- and free-form).
 
-## Fortran compilers
-
-On macOS, GNU gfortran and LLVM Flang are the usual compilers.
-Resolve them with `command -v gfortran` and `command -v flang`.
-With Homebrew, they're under "/opt/homebrew/bin/".
-
 ## Edits
 
 * Replace tabs with spaces so that labels, the continuation column, and the statement field land on the real columns.

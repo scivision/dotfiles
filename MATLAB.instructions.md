@@ -4,6 +4,19 @@ description: 'Coding conventions for MATLAB files'
 applyTo: '**/*.m'
 ---
 
-* On macOS, MATLAB can be found under $HOME/Applications/MATLAB_R20*.app/ or /Applications/MATLAB_R20*.app/
+* We assume Matlab R2022b or newer is always available as a starting base level
+* Where there is a benefit, suggest functions available within the last two releases of Matlab. For example, if R2026b is the current release and there's a new feature in R2026a that's useful, suggest it but have a fallback plan or warning for older releases.
+* Where any kind of package setup is needed, use [buildfile.m](https://www.mathworks.com/help/matlab/matlab_prog/overview-of-matlab-build-tool.html)
+
+## External language support
+
+* We do NOT assume Matlab has Java available (as of MATLAB R2026b, Mathworks doesn't include Java from the factory anymore)
+* We do not assume the user has Python configured with MATLAB. The Matlab to Python interface has stability issues that can crash Matlab if Python isn't strictly compatible - we use Python from Matlab in standalone scripts or when the user indicates they want to use Python in a function.
+* We do not assume .NET is available, because on macOS and Linux .NET needs to be installed by the user for MATLAB.
+
+## Matlab Test principles
+
 * Matlab tests are run for our Matlab projects generally like `matlab -batch "buildtool test"` from the top level of the project directory where buildfile.m is.
 * "buildtool test" generally runs all project tests, but you can choose to run individual tests with [runtests()](https://www.mathworks.com/help/matlab/ref/runtests.html) intrinsic function as usual.
+* Suggest features enabled by [Matlab Test](https://www.mathworks.com/products/matlab-test.html) but with a fallback or at least still functioning without Matlab Test
+* write class-based tests and assume Matlab R2024b or newer is available for the testing
