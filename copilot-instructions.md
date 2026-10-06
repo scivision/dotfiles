@@ -1,10 +1,18 @@
 ## Compiler environment selection
 
-On macOS, we typically have created these compiler environment setup scripts in our home directory.
+On macOS and Linux, we typically have compiler environment setup scripts in our home directory.
+Some examples:
 
-* To use GCC + Gfortran, `source ~/gcc.sh`
-* To use GCC 15 (including Gfortran 15) `source ~/gcc-15.sh`
-* To use Homebrew Clang + Flang `source ~/clang-homebrew.sh`
+* GCC + Gfortran, `source ~/gcc.sh`
+* GCC 15 (including Gfortran 15) `source ~/gcc-15.sh`
+* Homebrew Clang + Flang `source ~/clang-homebrew.sh`
+* [oneAPI Linux](https://gist.github.com/scivision/196cfa0df761ad4fcace8ff269128f7b#file-oneapi-sh): `source ~/oneapi.sh`
+
+On Windows, compiler environments likewise are setup by PowerShell script we provide like:
+
+* GCC + GFortran via [MSYS2](https://gist.github.com/scivision/3e46369ad64aca962ab8c4199af73cc3#file-gcc_ucrt-ps1), `. $HOME/gcc_ucrt.ps1`
+* LLVM Flang via [MSYS2](https://gist.github.com/scivision/3e46369ad64aca962ab8c4199af73cc3#file-clang_arm-ps1), `. $HOME/clang_arm.ps1`
+* [Intel oneAPI](https://gist.github.com/scivision/196cfa0df761ad4fcace8ff269128f7b#file-oneapi-ps1), `. $HOME/oneapi.ps1` 
 
 ## CMake
 
