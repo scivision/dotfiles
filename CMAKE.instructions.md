@@ -4,7 +4,21 @@ description: 'Coding conventions for CMake files'
 applyTo: '**/*.cmake,**/CMakeLists.txt'
 ---
 
-* We prefer to use Ninja generator, which is specified using the `CMAKE_GENERATOR` environment variable: CMAKE_GENERATOR=Ninja
+## Editing rules
+
 * Assume CMake 3.26 or newer is available `cmake_minimum_required(VERSION 3.26)`
 * Use `cmake_path()` instead of `get_filename_component()`
 * Always keep in mind the project might be consumed by FetchContent, therefore paths like CMAKE_SOURCE_DIR and CMAKE_BINARY_DIR should only be used with caution
+
+## CMake and CTest binary exectuables
+
+CMake and CTest executables are typically located in the following directories based on the operating system and installation method:
+
+* macOS with Homebrew: /opt/homebrew/bin/
+* Linux with apt: /usr/bin/
+* Linux with snap: /snap/bin/
+* Windows with CMake installer: $env:ProgramFiles/CMake/bin/
+
+## CMake environment variables
+
+When available, we prefer to use Ninja generator, which is specified using the `CMAKE_GENERATOR` environment variable: CMAKE_GENERATOR=Ninja
