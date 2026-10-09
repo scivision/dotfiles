@@ -1,3 +1,7 @@
+## Editing rules
+
+* Except for trivial or auto-fix edits, make a regression test to ensure the change does not break existing functionality. When done, suggest test code to add to the test suite.
+
 ## Compiler environment selection
 
 On macOS and Linux, we typically have compiler environment setup scripts in our home directory.

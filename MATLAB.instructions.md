@@ -7,6 +7,10 @@ applyTo: '**/*.m'
 * We assume Matlab R2022b or newer is always available as a starting base level
 * Where there is a benefit, suggest functions available within the last two releases of Matlab. For example, if R2026b is the current release and there's a new feature in R2026a that's useful, suggest it but have a fallback plan or warning for older releases.
 * Where any kind of package setup is needed, use [buildfile.m](https://www.mathworks.com/help/matlab/matlab_prog/overview-of-matlab-build-tool.html)
+
+## Editing rules
+
+* Except for trivial or auto-fix edits, make a regression test to ensure the change does not break existing functionality. When done, suggest test code to add to the test suite.
 * Use name=value syntax for function arguments where applicable.
 * Linting should be done with Matlab factory function codeIssues()
 
@@ -15,6 +19,7 @@ applyTo: '**/*.m'
 * don't indent class definitions; start them at the first column.
 * don't indent function body; start them at the first column.
 * otherwise use 2 spaces for indentation (e.g. for for-loops, if statements, etc.)
+* don't use semicolons where not needed to terminate, e.g. "disp()", "error()", "testCase.verifyEqual()" and similar
 
 ## External language support
 
