@@ -7,6 +7,14 @@ applyTo: '**/*.m'
 * We assume Matlab R2022b or newer is always available as a starting base level
 * Where there is a benefit, suggest functions available within the last two releases of Matlab. For example, if R2026b is the current release and there's a new feature in R2026a that's useful, suggest it but have a fallback plan or warning for older releases.
 * Where any kind of package setup is needed, use [buildfile.m](https://www.mathworks.com/help/matlab/matlab_prog/overview-of-matlab-build-tool.html)
+* Use name=value syntax for function arguments where applicable.
+* Linting should be done with Matlab factory function codeIssues()
+
+## Indent style
+
+* don't indent class definitions; start them at the first column.
+* don't indent function body; start them at the first column.
+* otherwise use 2 spaces for indentation (e.g. for for-loops, if statements, etc.)
 
 ## External language support
 
@@ -20,3 +28,8 @@ applyTo: '**/*.m'
 * "buildtool test" generally runs all project tests, but you can choose to run individual tests with [runtests()](https://www.mathworks.com/help/matlab/ref/runtests.html) intrinsic function as usual.
 * Suggest features enabled by [Matlab Test](https://www.mathworks.com/products/matlab-test.html) but with a fallback or at least still functioning without Matlab Test
 * write class-based tests and assume Matlab R2024b or newer is available for the testing
+
+# MATLAB location
+
+* macOS: under $HOME/Applications/MATLAB_R20*.app/ or /Applications/MATLAB_R20*.app/
+* Windows: $Env:ProgramFiles/MATLAB/R20*.app/
