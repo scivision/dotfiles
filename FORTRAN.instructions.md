@@ -8,6 +8,8 @@ These rules apply only to all Fortran source files (fixed- and free-form).
 
 ## Edits
 
+* We don't indent procedure bodies; start them at the first column.
+* We indent if, select case, do, and other block constructs by two spaces.
 * Replace tabs with spaces so that labels, the continuation column, and the statement field land on the real columns.
 * Diagnostics should go to standard error, not standard output. In that scoping unit add `use, intrinsic :: iso_fortran_env, only: error_unit` and write with `write(error_unit, FMT)`.
 * If a termination is clearly an error, use `error stop` (Fortran 2008) instead of `stop`.
