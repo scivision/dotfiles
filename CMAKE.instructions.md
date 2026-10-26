@@ -19,6 +19,10 @@ CMake and CTest executables are typically located in the following directories b
 * Linux with snap: /snap/bin/
 * Windows with CMake installer: $env:ProgramFiles/CMake/bin/
 
+## CMake debugging
+
+* `cmake -Wnon-target-directive` can be used to detect non-target specific directives. Having such directives is not an error, but should be minimized to avoid spilling option scope into subprojects and subdirectories.
+
 ## CMake environment variables
 
 When available, we prefer to use Ninja generator, which is specified using the `CMAKE_GENERATOR` environment variable: CMAKE_GENERATOR=Ninja
