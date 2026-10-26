@@ -34,7 +34,8 @@ applyTo: '**/*.m'
 * Suggest features enabled by [Matlab Test](https://www.mathworks.com/products/matlab-test.html) but with a fallback or at least still functioning without Matlab Test
 * write class-based tests and assume Matlab R2024b or newer is available for the testing
 
-# MATLAB location
+## MATLAB program location
 
-* macOS: under $HOME/Applications/MATLAB_R20*.app/ or /Applications/MATLAB_R20*.app/
-* Windows: $Env:ProgramFiles/MATLAB/R20*.app/
+* macOS: $HOME/Applications/MATLAB_R20*.app/ or /Applications/MATLAB_R20*.app/
+* Linux: $HOME/MATLAB/R20*/bin or /opt/MATLAB/R20*/bin or $HOME/.local/bin/ are among places to look for `matlab` executable
+* Windows: $Env:ProgramFiles/MATLAB/R20*/bin/

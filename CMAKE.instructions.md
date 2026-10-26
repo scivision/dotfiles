@@ -22,3 +22,8 @@ CMake and CTest executables are typically located in the following directories b
 ## CMake environment variables
 
 When available, we prefer to use Ninja generator, which is specified using the `CMAKE_GENERATOR` environment variable: CMAKE_GENERATOR=Ninja
+
+## CTest options
+
+* CTest on Windows should be run with option `--interactive-debug-mode=off` to prevent modal popups from interrupting automated workflows.
+* we run CTest in parallel with the `--parallel` option

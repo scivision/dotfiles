@@ -18,18 +18,6 @@ On Windows, compiler environments likewise are setup by PowerShell script we pro
 * LLVM Flang via [MSYS2](https://gist.github.com/scivision/3e46369ad64aca962ab8c4199af73cc3#file-clang_arm-ps1), `. $HOME/clang_arm.ps1`
 * [Intel oneAPI](https://gist.github.com/scivision/196cfa0df761ad4fcace8ff269128f7b#file-oneapi-ps1), `. $HOME/oneapi.ps1` 
 
-## CMake
-
-* we normally use the Ninja generator with CMake by environment variable `CMAKE_GENERATOR=Ninja`
-* we run CTest in parallel with the `--parallel` option
-
-CMake and CTest executables are typically located in the following directories based on the operating system and installation method:
-
-* macOS with Homebrew: /opt/homebrew/bin/
-* Linux with apt: /usr/bin/
-* Linux with snap: /snap/bin/
-* Windows with CMake installer: $env:ProgramFiles/CMake/bin/
-
 ## Fortran compilers
 
 While Fortran by design is platform independent, certain compilers are available only on certain OS.
@@ -64,9 +52,3 @@ module load nvhpc
 GCC and Flang are available via MSYS2.
 Intel oneAPI may be available under ${Env:ProgramFiles(x86)}/Intel/oneAPI.
 As on Linux, the oneAPI environment is [set](https://gist.github.com/scivision/196cfa0df761ad4fcace8ff269128f7b) by running `${Env:ProgramFiles(x86)}/Intel/oneAPI/<oneapi_version>/oneapi-vars.bat`
-
-## MATLAB program location
-
-* macOS: $HOME/Applications/MATLAB_R20*.app/ or /Applications/MATLAB_R20*.app/
-* Linux: $HOME/MATLAB/R20*/bin or /opt/MATLAB/R20*/bin or $HOME/.local/bin/ are among places to look for `matlab` executable
-* Windows: $Env:ProgramFiles/MATLAB/R20*/bin/
