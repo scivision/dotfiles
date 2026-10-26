@@ -12,11 +12,19 @@ Some examples:
 * Homebrew Clang + Flang `source ~/clang-homebrew.sh`
 * [oneAPI Linux](https://gist.github.com/scivision/196cfa0df761ad4fcace8ff269128f7b#file-oneapi-sh): `source ~/oneapi.sh`
 
-On Windows, compiler environments likewise are setup by PowerShell script we provide like:
+### Windows compiler environments 
+
+Such likewise are setup by PowerShell script we provide like:
 
 * GCC + GFortran via [MSYS2](https://gist.github.com/scivision/3e46369ad64aca962ab8c4199af73cc3#file-gcc_ucrt-ps1), `. $HOME/gcc_ucrt.ps1`
 * LLVM Flang via [MSYS2](https://gist.github.com/scivision/3e46369ad64aca962ab8c4199af73cc3#file-clang_arm-ps1), `. $HOME/clang_arm.ps1`
 * [Intel oneAPI](https://gist.github.com/scivision/196cfa0df761ad4fcace8ff269128f7b#file-oneapi-ps1), `. $HOME/oneapi.ps1` 
+
+When a C, C++, or Fortran compiler is needed, ARM64-based Windows computers may have:
+
+* MSYS2 ARM64 Clang compiler
+* MSYS2 x86_64 GNU compiler (used through Prism emulation for ARM64 platform)
+* Intel oneAPI compiler (used through Prism emulation for ARM64 platform) 
 
 ## Fortran compilers
 
@@ -52,3 +60,13 @@ module load nvhpc
 GCC and Flang are available via MSYS2.
 Intel oneAPI may be available under ${Env:ProgramFiles(x86)}/Intel/oneAPI.
 As on Linux, the oneAPI environment is [set](https://gist.github.com/scivision/196cfa0df761ad4fcace8ff269128f7b) by running `${Env:ProgramFiles(x86)}/Intel/oneAPI/<oneapi_version>/oneapi-vars.bat`
+
+Intel oneAPI works on ARM64 Windows systems by Prism, which seems to work for all applications we've tried.
+The Intel oneAPI compiler is detected by environment variable `ONEAPI_ROOT` set to an existing path.
+If oneAPI compiler is loaded already, use oneAPI compiler instead of Clang MSYS2 compiler.
+
+If there is a need for oneAPI compiler, the oneAPI environment can be loaded by dot-sourcing PowerShell script chained with the CMake or CTest command:
+
+```pwsh
+. $HOME/oneapi.ps1 && {cmake, ctest}
+```

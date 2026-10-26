@@ -22,6 +22,10 @@ CMake and CTest executables are typically located in the following directories b
 ## CMake debugging
 
 * `cmake -Wnon-target-directive` can be used to detect non-target specific directives. Having such directives is not an error, but should be minimized to avoid spilling option scope into subprojects and subdirectories.
+* if "ctest" on a project gets a 0xc0000135 error, it usually indicates that a required DLL is missing from the environment.
+Always make sure to dot-source the appropriate compiler environment script before running CMake or CTest.
+
+
 
 ## CMake environment variables
 
