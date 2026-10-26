@@ -12,7 +12,7 @@ applyTo: '**/*.m'
 
 * Except for trivial or auto-fix edits, make a regression test to ensure the change does not break existing functionality. When done, suggest test code to add to the test suite.
 * Use name=value syntax for function arguments where applicable.
-* Linting should be done with Matlab factory function codeIssues()
+* Linting should be done with Matlab factory function codeIssues() or `buildtool check`
 
 ## Indent style
 
@@ -30,7 +30,8 @@ applyTo: '**/*.m'
 ## Matlab Test principles
 
 * Matlab tests are run for our Matlab projects generally like `matlab -batch "buildtool test"` from the top level of the project directory where buildfile.m is.
-* "buildtool test" generally runs all project tests, but you can choose to run individual tests with [runtests()](https://www.mathworks.com/help/matlab/ref/runtests.html) intrinsic function as usual.
+* `buildtool check` - check syntax and style of all MATLAB files in the project
+* `buildtool test` generally runs all project tests, but you can choose to run individual tests with [runtests()](https://www.mathworks.com/help/matlab/ref/runtests.html) intrinsic function as usual.
 * Suggest features enabled by [Matlab Test](https://www.mathworks.com/products/matlab-test.html) but with a fallback or at least still functioning without Matlab Test
 * write class-based tests and assume Matlab R2024b or newer is available for the testing
 
@@ -39,3 +40,11 @@ applyTo: '**/*.m'
 * macOS: $HOME/Applications/MATLAB_R20*.app/ or /Applications/MATLAB_R20*.app/
 * Linux: $HOME/MATLAB/R20*/bin or /opt/MATLAB/R20*/bin or $HOME/.local/bin/ are among places to look for `matlab` executable
 * Windows: $Env:ProgramFiles/MATLAB/R20*/bin/
+
+## Invoking Matlab from command line
+
+On Windows, a technique to avoid command line quoting issues in PowerShell is to invoke matlab like
+
+```powershell
+$matlab = Get-Item 'C:\Program Files\MATLAB\R2026b_Prerelease\bin\matlab.exe'; & $matlab.FullName -batch 'buildtool test'
+```
