@@ -25,7 +25,9 @@ CMake and CTest executables are typically located in the following directories b
 * if "ctest" on a project gets a 0xc0000135 error, it usually indicates that a required DLL is missing from the environment.
 Always make sure to dot-source the appropriate compiler environment script before running CMake or CTest.
 
+## CMake workflow syntax
 
+* When wanting to use a fresh workflow environment, be sure the `--fresh` option is *after* `--workflow <presetName>` otherwise a command line error will result. That is `cmake --workflow <presetName> --fresh` is correct order.
 
 ## CMake environment variables
 
