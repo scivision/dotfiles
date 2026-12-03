@@ -1,7 +1,7 @@
 ---
 name: 'CMake Standards'
 description: 'Coding conventions for CMake files'
-applyTo: '**/*.cmake,**/CMakeLists.txt'
+applyTo: '**/*.cmake,**/CMakeLists.txt,**/CMakePresets.json,**/CMakeUserPresets.json'
 ---
 
 ## Editing rules
@@ -16,7 +16,7 @@ CMake and CTest executables are typically located in the following directories b
 
 * macOS with Homebrew: /opt/homebrew/bin/
 * Linux with apt: /usr/bin/
-* Linux with snap: /snap/bin/
+* Linux (including WSL) with snap: /snap/bin/
 * Windows with CMake installer: $env:ProgramFiles/CMake/bin/
 
 ## CMake debugging
@@ -37,3 +37,9 @@ When available, we prefer to use Ninja generator, which is specified using the `
 
 * CTest on Windows should be run with option `--interactive-debug-mode=0` to prevent modal popups from interrupting automated workflows.
 * we run CTest in parallel with the `--parallel` option
+## CMake internal development
+
+When building CMake itself (say to bugfix or add a feature) here are some guidelines:
+
+* On Windows, use Visual Studio.
+* If absolutely needing to use WSL, special procedures are required. First, `cmake -DCMake_VERSION_NO_GIT=ON` should be used to avoid Git-related issues within the WSL environment. Second, CMake source must be Git cloned to the WSL file system as the Windows-WSL filesystem gateway is extremely slow to the point of being unusable.

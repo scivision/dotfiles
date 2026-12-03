@@ -39,11 +39,12 @@ With Homebrew, they're under "/opt/homebrew/bin/" by default.
 
 ### Linux Fortran compilers
 
-On Linux, in addition to `gfortran` and `flang`, the Intel oneAPI Fortran compiler `ifx` may be available.
+On Linux (including Windows Subsystem for Linux WSL), in addition to `gfortran` and `flang`, the Intel oneAPI Fortran compiler `ifx` may be available.
 If oneAPI is not already enabled (indicated by environment variable FC=ifx or environment variable CMPLR_ROOT set to the oneapi compiler root dirctory) then the oneapi-vars.sh must be sourced.
 The default location is `/opt/intel/oneapi/<oneapi_version>/oneapi-vars.sh`.
 
 NVIDIA HPC SDK with Fortran compiler `nvfortran` may be available.
+Both the legacy and NextGen nvfortran using LLVMFlang work in this way below.
 The default location is under `/opt/nvidia/hpc_sdk`.
 A source script to enable nvfortran is like:
 
@@ -59,6 +60,7 @@ module load nvhpc
 ### Windows Fortran compilers
 
 GCC and Flang are available via MSYS2.
+WSL compilers are also available for use on Windows systems.
 Intel oneAPI may be available under ${Env:ProgramFiles(x86)}/Intel/oneAPI.
 As on Linux, the oneAPI environment is [set](https://gist.github.com/scivision/196cfa0df761ad4fcace8ff269128f7b) by running `${Env:ProgramFiles(x86)}/Intel/oneAPI/<oneapi_version>/oneapi-vars.bat`
 
