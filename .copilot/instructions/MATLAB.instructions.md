@@ -5,8 +5,10 @@ applyTo: '**/*.m'
 ---
 
 * We assume Matlab R2022b or newer is always available as a starting base level
+* Check if Matlab MCP server is available and use that. If not, suggest to user they install https://github.com/matlab/agentic-toolkit-installer as it's so much more efficient then repeated `matlab -batch` commands.
 * Where there is a benefit, suggest functions available within the last two releases of Matlab. For example, if R2026b is the current release and there's a new feature in R2026a that's useful, suggest it but have a fallback plan or warning for older releases.
 * Where any kind of package setup is needed, use [buildfile.m](https://www.mathworks.com/help/matlab/matlab_prog/overview-of-matlab-build-tool.html)
+* Use [matlab.toml](https://www.mathworks.com/help/matlab/ref/matlab.toml.html) for project configuration and dependencies.
 
 ## Editing rules
 
@@ -14,12 +16,15 @@ applyTo: '**/*.m'
 * Use name=value syntax for function arguments where applicable.
 * Linting should be done with Matlab factory function codeIssues() or `buildtool check`
 
-## Indent style
+## Code style / lint
+
+* don't use semicolons where not needed to terminate, e.g. "disp()", "error()", "testCase.verifyEqual()" and similar
+
+* Matlab R2027a introduced [formatCode](https://www.mathworks.com/help/releases/R2027a/matlab/ref/formatcode.formatcode.html) function that uses the project's [resources/codeFormattingConfiguration.json](../../matlab/codeFormattingConfiguration.json) for formatting MATLAB code. Use this if available. If not available, rely on manual formatting according to the rules below.
 
 * don't indent class definitions; start them at the first column.
 * don't indent function body; start them at the first column.
 * otherwise use 2 spaces for indentation (e.g. for for-loops, if statements, etc.)
-* don't use semicolons where not needed to terminate, e.g. "disp()", "error()", "testCase.verifyEqual()" and similar
 
 ## External language support
 
