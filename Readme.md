@@ -13,11 +13,14 @@ mkdir $HOME/.copilot
 macOS / Linux:
 
 ```sh
-ln -sfn $(pwd)/dotfiles/.copilot $HOME/.copilot
+ln -sfn $(pwd)/dotfiles/.copilot/copilot-instructions.md $HOME/.copilot/copilot-instructions.md
+ln -sfn $(pwd)/dotfiles/.copilot/instructions/ $HOME/.copilot/instructions/
 ```
 
 Windows PowerShell:
 
 ```powershell
-New-Item -ItemType SymbolicLink -Path $HOME/.copilot -Target (Get-Location)/dotfiles/.copilot
+New-Item -ItemType SymbolicLink -Path $HOME/.copilot/copilot-instructions.md -Target (Join-Path (Get-Location) 'dotfiles/.copilot/copilot-instructions.md')
+
+New-Item -ItemType SymbolicLink -Path $HOME/.copilot/instructions -Target (Join-Path (Get-Location) 'dotfiles/.copilot/instructions')
 ```

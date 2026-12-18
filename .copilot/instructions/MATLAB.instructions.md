@@ -28,9 +28,29 @@ applyTo: '**/*.m'
 
 ## External language support
 
-* We do NOT assume Matlab has Java available (as of MATLAB R2026b, Mathworks doesn't include Java from the factory anymore)
-* We do not assume the user has Python configured with MATLAB. The Matlab to Python interface has stability issues that can crash Matlab if Python isn't strictly compatible - we use Python from Matlab in standalone scripts or when the user indicates they want to use Python in a function.
-* We do not assume .NET is available, because on macOS and Linux .NET needs to be installed by the user for MATLAB.
+* The external languages we might use in our projects include Java, Python, and .NET.
+* If MEX code is used in C++ or Fortran in our projects, it's optional with a non-compiled backup function of the same name.
+
+### Java assumptions
+
+* Do not assume Matlab has Java available (as of MATLAB R2026b, Mathworks doesn't include Java from the factory anymore).
+* The user JVM must be version compatible with the MATLAB release as well as the same CPU architecture as MATLAB `computer('arch')`.
+
+### Python assumptions
+
+* Do not assume the user has Python configured with MATLAB.
+* The user Python must be version compatible with the MATLAB release as well as the same CPU architure as MATLAB `computer('arch')`. For example, currently MATLAB on Windows ARM uses PRISM emulation, so the associated `pyenv()` Python must also be for Windows x64 even on an ARM system - in the future Mathworks may release MATLAB for ARM.
+
+### .NET assumptions
+
+* Do not assume .NET is available, because on macOS and Linux .NET needs to be installed by the user for MATLAB.
+* Develop with .NET 11 or newer features, as users would typically install the latest version of .NET available on their system.
+
+Installing .NET
+
+* Windows: `winget install Microsoft.DotNet.DesktopRuntime.11` (or newer)
+* macOS: `brew install --cask dotnet-runtime`
+* Linux: Follow the instructions at [Microsoft .NET Linux installation](https://learn.microsoft.com/en-us/dotnet/core/install/linux-scripted-manual#scripted-install)
 
 ## Matlab Test principles
 
