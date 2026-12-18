@@ -48,7 +48,7 @@ applyTo: '**/*.m'
 
 Installing .NET
 
-* Windows: `winget install Microsoft.DotNet.DesktopRuntime.11` (or newer)
+* Windows: `winget install --id=Microsoft.DotNet.DesktopRuntime.11 -e --architecture x64` (or newer)
 * macOS: `brew install --cask dotnet-runtime`
 * Linux: Follow the instructions at [Microsoft .NET Linux installation](https://learn.microsoft.com/en-us/dotnet/core/install/linux-scripted-manual#scripted-install)
 
